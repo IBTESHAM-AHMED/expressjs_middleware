@@ -32,7 +32,7 @@ const getAllUsers = async (req: Request, res: Response) => {
             message: "Users retrieved successfully!!",
             data: result.rows
         })
-        console.log(result);
+        // console.log(result);
     } catch (error: any) {
         res.status(500).json({
             success: false,

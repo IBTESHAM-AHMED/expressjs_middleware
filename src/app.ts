@@ -3,12 +3,15 @@ import { pool } from "./db";
 import { userRoute } from "./modules/users/user.route";
 import { profileRoute } from "./modules/profile/profile.route";
 import { authRoute } from "./modules/auth/auth.route";
+import logger from "./middleware/logger";
 
 const app: Application = express()
 
-app.use(express.json());
-app.use(express.text());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json()); //built-in middleware
+app.use(express.text()); //built-in middleware
+app.use(express.urlencoded({ extended: true })); //built-in middleware
+app.use(logger); //custom middleware logger
+
 
 //* User ->route
 app.use("/api/v1/users", userRoute)
