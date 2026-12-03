@@ -1,7 +1,12 @@
 import type { NextFunction, Request, Response } from "express";
 
+import jwt from 'jsonwebtoken';
+import config from "../config";
+import { pool } from "../db";
 
-const auth = (req:Request, res:Response, next:NextFunction)=>{
+
+
+const auth = async(req:Request, res:Response, next:NextFunction)=>{
     
     // todo: Check if the token is present in the request header
     // console.log(req.headers.authorization);
@@ -13,6 +18,34 @@ const auth = (req:Request, res:Response, next:NextFunction)=>{
           
         })
     }
+    // todo: Verify Token
+    //*jwt.verify is user to verify the token that we sent in the request header. 2 args(token and secret key).valid token returns the decoded token.
+    const decode = jwt.verify(token as string, config.jwt_secret)as jwt.JwtPayload;
+
+    //* decode is the data that we have sent in the jwt.sign() function in auth.service.ts file
+
+    // console.log(decode); 
+    // {id: 12,name: 'Rashid Mia',email: 'rashid@gmail.com',iat: 1796283056,exp: 1796286656}
+
+    const user = await pool.query(`
+        SELECT * FROM user WHERE email=$1
+    
+        `,[decode.email])
+    // todo:Check if the user exists
+        if( user.rowCount===0){
+            res.status(404).json({
+                success: false,
+                message: "User not found!!"
+            })
+        }
+
+    // todo: Check if the user is active
+        if( user.rows[0].is_active){
+            res.status(403).json({
+                success: false,
+                message: "Forbidden!"
+            })
+        }
     next();
 };
 

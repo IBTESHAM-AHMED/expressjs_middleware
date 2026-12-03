@@ -1,6 +1,8 @@
 import bcrypt from "bcryptjs";
 import { pool } from "../../db";
 import jwt from "jsonwebtoken";
+import config from "../../config";
+
 
 const loginUserIntoDB = async (payload: {
     email: string;
@@ -37,7 +39,7 @@ const loginUserIntoDB = async (payload: {
     }
     const accessToken = jwt.sign(
         jwtPayload, // the data
-        "sadsasda", { // secret key: only your server should know it
+        config.jwt_secret , { // secret key: only your server should know it
         expiresIn: "1h"// stops working after 1 hour
     });
     delete userData.password;
