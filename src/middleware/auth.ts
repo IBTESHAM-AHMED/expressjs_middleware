@@ -28,7 +28,7 @@ const auth = async(req:Request, res:Response, next:NextFunction)=>{
     // {id: 12,name: 'Rashid Mia',email: 'rashid@gmail.com',iat: 1796283056,exp: 1796286656}
 
     const user = await pool.query(`
-        SELECT * FROM user WHERE email=$1
+        SELECT * FROM users WHERE email=$1
     
         `,[decode.email])
     // todo:Check if the user exists
@@ -40,12 +40,15 @@ const auth = async(req:Request, res:Response, next:NextFunction)=>{
         }
 
     // todo: Check if the user is active
-        if( user.rows[0].is_active){
+        if( !user.rows[0].is_active){
             res.status(403).json({
                 success: false,
                 message: "Forbidden!"
             })
         }
+
+        req.user = decode;
+        // console.log(req); 
     next();
 };
 
