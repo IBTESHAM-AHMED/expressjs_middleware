@@ -11,7 +11,7 @@ const router = Router();
 router.post("/", userController.createUser); //? sends to controller 
 
 //* GET all users
-router.get("/",auth,userController.getAllUsers );
+router.get("/",auth("Admin", "agent"),userController.getAllUsers );
 
 //* GET Single Users
 router.get("/:id", userController.getSingleUser);

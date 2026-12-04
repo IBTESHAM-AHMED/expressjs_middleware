@@ -6,16 +6,16 @@ import bcrypt from "bcryptjs";
 //* Create User Service
 const createUserIntoDB = async (payload: IUser) => {
 
-    const { name, email, password, age } = payload;
+    const { name, email, password, age, role } = payload;
     const hashPassword =  await bcrypt.hash(password,10);
 
     // console.log(hashPassword); //$2b$10$OxdmOX81p8Y
     const result = await pool.query(`
-    INSERT INTO users(name, email, password, age)
-    VALUES ($1,$2,$3,$4)
+    INSERT INTO users(name, email, password, age, role)
+    VALUES ($1,$2,$3,$4,COALESCE($5, 'User'))
     RETURNING *
     `,
-        [name, email, hashPassword, age]
+        [name, email, hashPassword, age, role] //!COALESCE sets default value for role as null but here it will be 'user' if not provided 
     );
     //* removes password from the obj
     delete result.rows[0].password; 

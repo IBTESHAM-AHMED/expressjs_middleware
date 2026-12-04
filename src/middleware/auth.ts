@@ -6,11 +6,12 @@ import { pool } from "../db";
 
 
 
-const auth = async(req:Request, res:Response, next:NextFunction)=>{
+const auth = (...roles:any)=>{ //
+    return async(req:Request, res:Response, next:NextFunction)=>{
     
     // todo: Check if the token is present in the request header
     // console.log(req.headers.authorization);
-    const token =req.headers.authorization; //s
+    const token =req.headers.authorization; //
     if(!token){
          res.status(401).json({
             success: false,
@@ -51,5 +52,6 @@ const auth = async(req:Request, res:Response, next:NextFunction)=>{
         // console.log(req); 
     next();
 };
+}
 
 export default auth;

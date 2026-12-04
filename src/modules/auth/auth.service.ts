@@ -36,6 +36,7 @@ const loginUserIntoDB = async (payload: {
         id: userData.id,
         name: userData.name,
         email: userData.email,
+        role: userData.role
     }
     const accessToken = jwt.sign(
         jwtPayload, // the data
