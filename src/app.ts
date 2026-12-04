@@ -4,9 +4,16 @@ import { userRoute } from "./modules/users/user.route";
 import { profileRoute } from "./modules/profile/profile.route";
 import { authRoute } from "./modules/auth/auth.route";
 import logger from "./middleware/logger";
+import globalErrorHandler from "./middleware/globalErrorHandler";
+import cors from "cors";
 
 const app: Application = express()
 
+const corsOptions = {
+  origin: 'http://localhost:8000',
+  optionsSuccessStatus: 200 // some legacy browsers (IE11, various SmartTVs) choke on 204
+}
+app.use(cors(corsOptions));
 app.use(express.json()); //built-in middleware
 app.use(express.text()); //built-in middleware
 app.use(express.urlencoded({ extended: true })); //built-in middleware
@@ -28,15 +35,6 @@ app.get('/', (req: Request, res: Response) => {
         author: "Ibtesham"
     })
 })
-
-
-
-
-
-
-
-
-
-
+app.use(globalErrorHandler);
 
 export default app;
