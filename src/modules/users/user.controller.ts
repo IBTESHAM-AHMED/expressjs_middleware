@@ -26,6 +26,15 @@ const createUser = async (req: Request, res: Response) => {
 //? GET all users controller
 const getAllUsers = async (req: Request, res: Response) => {
     try {
+
+        // console.log("From Controller", req.user);
+        //  From Controller      {
+        //   id: 12,
+        //   name: 'Rashid Mia',
+        //   email: 'rashid@gmail.com',
+        //   iat: 1796404222,
+        //   exp: 1796407822
+        // }
         const result = await userService.getAllUsersFromDB(); // sends to DB service
         res.status(200).json({
             success: true,
