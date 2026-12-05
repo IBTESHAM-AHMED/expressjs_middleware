@@ -4,6 +4,18 @@ import { authService } from "./auth.service";
 const loginUser = async (req: Request, res:Response)=>{
 try {
     const result = await authService.loginUserIntoDB(req.body) ;
+    
+    // todo:Store refreshToken in cookies 
+    const {refreshToken}= result;
+
+    res.cookie("refreshToken",refreshToken,{
+        secure: false, //http->false, https->true / In production ->true
+        httpOnly: true, // to prevent XSS attack as JavaScript can't read it,
+        sameSite:  "lax" ,//"none"|"strict"|"lax"-> CSRF protection(Cross Site Request Forgery)
+        // maxAge: 
+        path: "/",//send cookies on all routes
+        domain: "localhost"
+    })
     res.status(200).json({
             success: true,
             message: "User Login Success",

@@ -43,8 +43,14 @@ const loginUserIntoDB = async (payload: {
         config.jwt_secret , { // secret key: only your server should know it
         expiresIn: "1h"// stops working after 1 hour
     });
-    delete userData.password;
-    return {accessToken, user: userData};
+    const refreshToken = jwt.sign(
+        jwtPayload, // the data
+        config.refresh_secret , { // secret key: only your server should know it
+        expiresIn: "10d"// stops working after 10 days
+    });
+
+    delete userData.password; // delete the password from the userData
+    return {accessToken,refreshToken, user: userData};
 
 }
 
