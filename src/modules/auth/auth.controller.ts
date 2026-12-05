@@ -29,7 +29,25 @@ try {
         });
 }
 }
-
+const genarateToken = async (req: Request, res:Response)=>{
+try {
+    const result = await authService.genarateAccessToken(req.cookies.refreshToken) ;
+    
+    console.log(req.cookies.refreshToken);
+    res.status(200).json({
+            success: true,
+            message: "User Login Success",
+            data: result,
+        });
+} catch (error:any) {
+     res.status(500).json({
+            success: false,
+            message: error?.message,
+            error: error,
+        });
+}
+}
 export const authController={
     loginUser,
+    genarateToken,
 }

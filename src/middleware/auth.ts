@@ -21,7 +21,7 @@ const auth = (...roles: Role[]) => { //
                 })
             }
             // todo: Verify Token
-            //* jwt.verify(token, secret): returns the token's data if valid, else throws an error
+            //! jwt.verify(token, secret): returns the token's data if valid, else throws an error
             const decode = jwt.verify(token as string, config.jwt_secret) as jwt.JwtPayload;
 
             //* decode = the data we passed to jwt.sign() in auth.service.ts
@@ -48,6 +48,7 @@ const auth = (...roles: Role[]) => { //
                     message: "Forbidden!"
                 })
             }
+            // todo: check user role
             // roles = ["Admin", "Agent","User"]
             // user.role = "Admin"
             if (roles.length && !roles.includes(user.rows[0].role)) {
@@ -56,13 +57,11 @@ const auth = (...roles: Role[]) => { //
                     message: "Unauthorized Access!!"
                 })
             }
-
             req.user = decode;
             // console.log(req); 
             next();
         } catch (error) {
             next(error);
-
         }
     };
 }
